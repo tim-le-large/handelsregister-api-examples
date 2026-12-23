@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: registerapi.de Demo API
+  version: 0.1.0
+  description: Structured German Handelsregister JSON & document metadata (GmbH, UG, eGbR).
+servers:
+  - url: https://registerapi.de
+paths:
+  /v1/demo/{slug}:
+    get:
+      summary: Retrieve demo company record
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [muster-gmbh, beispiel-egbr]
+        - name: X-API-Key
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Structured company data
+        "403":
+          description: Invalid or exhausted sandbox key
+        "404":
+          description: Demo entry not found
